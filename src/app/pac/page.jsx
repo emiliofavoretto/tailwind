@@ -17,9 +17,7 @@ export default function Page() {
         toast.loading('Carregando personagens...', { id: 'personagens' });
 
         try {
-            const { data } = await axios.get(
-                `https://rickandmortyapi.com/api/characters`,
-            );
+            const { data } = await axios.get(`https://rickandmortyapi.com/api/character?page=${numeroDePagina}`);
             setPersonagens(data.results);
             setTotalDeItens(data.info.count);
             setPagina(numeroDePagina);
